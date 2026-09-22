@@ -1,0 +1,14 @@
+---
+title: "MB5370 Programming Fundamentals"
+author: "Jake Davis"
+format: html
+editor: visual
+---
+# Workshop 1 - Foundations
+
+This document demonstrates a reproducible workflow by sourcing the R code
+used during Workshop 1.
+
+```{r}
+source("../code/Module_01.R")
+```
