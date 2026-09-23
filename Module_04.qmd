@@ -1,0 +1,198 @@
+---
+title: "Workshop 4 - Developer's Toolbox & AI"
+author: "Jake Davis"
+format: html
+editor: visual
+---
+
+```{r}
+# Load tidyverse and palmerpenguins libraries
+library(tidyverse)
+library(palmerpenguins)
+
+# Create a ggplot scatter plot using the penguins dataset.
+# Plot bill_length_mm on the x-axis and bill_depth_mm on the y-axis.
+# Color points by species and use geom_point with size 3.
+# Add a minimal theme and clean labels.
+ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm, color = species)) +
+  geom_point(size = 3) +
+  theme_minimal() +
+  labs(
+    x = "Bill Length (mm)",
+    y = "Bill Depth (mm)",
+    color = "Species"
+  )
+```
+
+```{r}
+# Create a scatter plot showing the relationship between body mass and flipper length.
+# Plot body_mass_g on the x-axis and flipper_length_mm on the y-axis.
+# Color the points by species.
+# Add a linear regression trend line for each species using geom_smooth.
+ggplot(penguins, aes(x = body_mass_g, y = flipper_length_mm, color = species)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  labs(
+    x = "Body Mass (g)",
+    y = "Flipper Length (mm)",
+    color = "Species"
+  )
+```
+
+```{r}
+library(ggplot2)
+data(iris)
+
+ggplot(iris, aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
+  geom_point() +
+  labs(
+    title = "Sepal Length vs Sepal Width by Species",
+    x = "Sepal Width",
+    y = "Sepal Length"
+  )
+```
+
+```{r}
+# Simple Example: Checking Sea Surface Temperature (SST)
+sst <- 30.2
+
+if (sst > 29.5) {
+  print("Warning: Marine heatwave threshold exceeded!")
+} else {
+  print("SST remains within baseline parameters.")
+}
+```
+
+```{r}
+library(tidyverse)
+
+coral_monitoring <- tibble(
+  site = c("Site_A", "Site_B", "Site_C"),
+  depth_m = c(12, 35, 8)
+)
+
+coral_monitoring <- coral_monitoring %>%
+  mutate(zone = if_else(depth_m > 30, "Deep Reef", "Shallow Reef"))
+```
+
+`mutate()` is used to create new variables (columns) or modify existing variables in a data frame. Here, it creates the new `zone` column based on `depth_m`. The `%>%` operator is called the pipe; it passes the result from the left-hand side into the function on the right-hand side, allowing multiple operations to be linked together in a readable sequence.
+
+```{r}
+coral_monitoring <- coral_monitoring %>%
+  mutate(reef_category = case_when(
+    depth_m < 10 ~ "Lagoon / Flats",
+    depth_m <= 30 ~ "Crest / Slope",
+    depth_m > 30 ~ "Mesophotic / Deep",
+    TRUE ~ "Unclassified"
+  ))
+```
+
+```{r}
+library(tibble)
+library(dplyr)
+
+marine_stations <- 
+  tibble(salinity = c(35, 28, 32, 12)) %>%
+  mutate(environment_type = case_when(
+    salinity < 15 ~ "Estuarine",
+    salinity >= 15 & salinity <= 30 ~ "Brackish",
+    salinity > 30 ~ "Marine"
+  ))
+
+marine_stations
+
+```
+
+```{r}
+# Classic loop anatomy
+for (year in 2020:2024) {
+  print(paste("Processing climate data for year:", year))
+}
+```
+
+```{r}
+# Loop across index sequences
+transect_lengths <- c(50, 100, 25, 75)
+
+for (i in seq_along(transect_lengths)) {
+  print(paste(
+    "Transect number", i,
+    "measures", transect_lengths[i],
+    "metres."
+  ))
+}
+```
+
+```{r}
+site_areas <- c(144, 400, 625)
+
+results <- numeric(length(site_areas)) # Build an empty container first
+
+for (i in seq_along(site_areas)) {
+  results[i] <- sqrt(site_areas[i])
+}
+
+results
+library(purrr)
+
+# Map directly and define the expected output type
+mapped_results <- map_dbl(site_areas, sqrt)
+
+mapped_results
+```
+
+```{r}
+iris %>%
+  split(.$Species) %>%
+  map(~summary(.x))
+```
+
+```{r}
+fish_list <- list(c(5, 7, 9), c(10, 15, 20), c(3, 6, 9))
+
+# For-loop
+means_for <- numeric(length(fish_list))
+for (i in seq_along(fish_list)) {
+  means_for[i] <- mean(fish_list[[i]])
+}
+means_for
+
+# purrr::map_dbl
+library(purrr)
+means_map <- map_dbl(fish_list, mean)
+means_map
+
+```
+
+```{r}
+# Function Definition
+calculate_coral_mortality <- function(initial_count, surviving_count) {
+
+  # Logic safety switch using our conditional tools!
+  if (initial_count <= 0) {
+    stop("Initial count must be greater than zero.")
+  }
+
+  mortality_rate <- (initial_count - surviving_count) / initial_count
+
+  return(mortality_rate)
+}
+
+# Utilizing your custom function
+calculate_coral_mortality(initial_count = 120, surviving_count = 84)
+```
+
+```{r}
+convert_temp_c_to_f <- function(temp_c) {
+  if (temp_c < -273.15) {
+    stop("Temperature cannot be below absolute zero.")
+  }
+
+  temp_f <- (temp_c * 9/5) + 32
+  return(temp_f)
+}
+
+convert_temp_c_to_f(25)
+#convert_temp_c_to_f(-300)
+```
