@@ -1,6 +1,7 @@
 #------------------------------------#
 # MB5370: Techniques in Marine Science 1
 # Programming Fundamentals
+# Jake Davis
 # Workshop 2 - Visualisation
 #------------------------------------#
 
@@ -248,3 +249,4 @@ ggplot(data = mpg) +
 #     position = <POSITION>
 #   ) +
 #   <FACET_FUNCTION>
+
